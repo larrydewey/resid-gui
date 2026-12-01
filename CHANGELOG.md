@@ -30,3 +30,8 @@
   UnknownObject.
 - A list keyed by index should keep each record in a `Row` with the text
   that names it (`docs/reference_ui.md`).
+- With Resid 0.15.1 (RESID-2026-004), a model that holds a `Secret`
+  cannot be printed. The replay test `test_source` writes prints the
+  model, so it no longer compiles for such a program (the gallery's
+  password field is one). Before 0.15.1 such a model printed with its
+  password in plain text. Compare the model's other fields instead.

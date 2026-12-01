@@ -279,6 +279,13 @@ List(M) models_at(M m, List(Event) es, Int i, List(M) acc) {
 /// A Resid test that replays `es` from `init()` and expects the model to
 /// print as `expected` (what `f"{model}"` printed when the session was
 /// saved). Paste it into a file that defines the program's `App`.
+///
+/// A model holding a `Secret` (a password, say) cannot be printed: since
+/// Resid 0.15.1 a `Secret` inside a record, list, option, map or sum is
+/// refused wherever it would be shown, so the test this writes does not
+/// compile for such a program. Compare its other fields instead, or
+/// declassify the secret in the test, with a reason, if it must be
+/// checked.
 pub Str test_source(Str name, List(Event) es, Str expected) {
     return "test " + str_lit(name) + " {\n    List(Event) es = [\n" + items_at(es, 0, StrBuf())
         + "    ];\n    expect(f\"{replay(init(), es)}\").toEqual(" + str_lit(expected) + ");\n}\n";
